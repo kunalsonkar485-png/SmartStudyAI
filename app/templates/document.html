@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}{{ doc.filename }} - SmartStudy AI{% endblock %}
+{% block content %}
+<main class="container">
+  <div class="result-head">
+    <div>
+      <p class="eyebrow">AI ANALYSIS</p>
+      <h1>{{ doc.filename }}</h1>
+      <p>{{ doc.word_count }} words • {{ doc.created_at.strftime('%d %b %Y, %I:%M %p') }}</p>
+    </div>
+    <a class="nav-link" href="{{ url_for('dashboard.index') }}">← Dashboard</a>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-target="summary">📝 Summary</button>
+    <button class="tab" data-target="topics">⭐ Important Topics</button>
+    <button class="tab" data-target="questions">❓ Important Questions</button>
+    <button class="tab" data-target="quiz">🧠 MCQ Quiz</button>
+  </div>
+
+  <section id="summary" class="panel active">
+    <div class="panel-heading">
+      <div>
+        <span class="badge">QUICK REVISION</span>
+        <h2>Smart Summary</h2>
+        <p>Short, readable points from your study material.</p>
+      </div>
+    </div>
+
+    <div class="summary-list">
+      {% for point in summary_points %}
+      <div class="summary-point">
+        <span class="point-number">{{ loop.index }}</span>
+        <p>{{ point }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="topics" class="panel">
+    <div class="panel-heading">
+      <div>
+        <span class="badge">REVISION</span>
+        <h2>Important Topics</h2>
+        <p>Focus on these areas first.</p>
+      </div>
+    </div>
+
+    <div class="topic-grid">
+      {% for topic in topics %}
+      <div class="topic">
+        <span class="topic-number">{{ "%02d"|format(loop.index) }}</span>
+        <div>{{ topic }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="questions" class="panel">
+    <div class="panel-heading">
+      <div>
+        <span class="badge">EXAM PREP</span>
+        <h2>Important Questions</h2>
+        <p>Use these for active recall and exam preparation.</p>
+      </div>
+    </div>
+
+    <div class="question-list">
+      {% for question in questions %}
+      <div class="question">
+        <span class="q-number">Q{{ loop.index }}</span>
+        <div>{{ question }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="quiz" class="panel">
+    <div class="panel-heading">
+      <div>
+        <span class="badge">SELF TEST</span>
+        <h2>Quick MCQ Quiz</h2>
+        <p>Select one option for each question.</p>
+      </div>
+    </div>
+
+    {% for item in mcqs %}
+    <div class="mcq" data-answer="{{ item.answer }}">
+      <h3><span>Q{{ loop.index }}</span> {{ item.q }}</h3>
+
+      {% for option in item.options %}
+      <button type="button" class="option">{{ option }}</button>
+      {% endfor %}
+
+      <p class="feedback"></p>
+    </div>
+    {% endfor %}
+
+    <div id="score" class="score">Score: 0 / {{ mcqs|length }}</div>
+  </section>
+</main>
+{% endblock %}
